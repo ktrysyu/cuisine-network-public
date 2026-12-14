@@ -2,7 +2,7 @@
 
 2026-09-27 作成。`plan.md` の「設計の見直し」に沿って、状態を2段に分けたうちの **段1（物理・化学の状態）** と、操作による変化の規則をまとめた。**段2（知覚の層）への対応は書いていない**（本人が決める部分）。どの変数が知覚のどれに効きそうかの候補だけを最後に並べた。
 
-- 機械可読版: [`rules.yaml`](rules.yaml)。**表の中身は YAML が正本**で、この文書の表は YAML から作った
+- 機械可読版: [`rules.yaml`](rules.yaml)。**表の中身は YAML が元になるデータ**で、この文書の表は YAML から作った
 - シミュレータ: [`sim/`](sim/)（2026-09-27）。採用値は `rules.yaml` の `sim`、料理の判定条件は `dish_conditions`。結果は [`results/summary.md`](results/summary.md)
 
 ## 0. 読み方
@@ -156,7 +156,7 @@
 | R-E16 | mix | egg_whole + dashi | 卵:だし = 1:3（体積） | egg_dilution 約25%。やわらかく固まる | 卵とだし汁の容量の黄金比は「1：3」／卵液の体積濃度を約25% | chawan_web | 抜粋のみ | 中 | — |
 | R-E17 | steam | カスタードプリン・茶碗蒸し | 85℃ 36分 または 90℃ 12分 | egg_gel_stage → 2 | 85℃で36分蒸し上げる／90℃で12分蒸し上げる | kajiya | 本文確認 | 低 | ページに出典の記載がない。温度と時間の組の例として残す |
 | R-E18 | whisk | egg_white | 砂糖・酸・脂肪の有無 | 砂糖は泡立て時間を延ばすが泡を安定させる。酸（酒石酸など）は pH を下げて安定させる。脂肪（卵黄を含む）は泡立ちを妨げる | even 0.5 wt% egg yolk will destroy the foaming characteristics of egg protein system | eggfoam_isu・eggfoam_yolk | 抜粋のみ | 中 | — |
-| R-E19 | heat | 撹拌が不十分な全卵 | 卵白と卵黄が分かれたまま加熱 | 凝固温度が違うので固まり方にむらが出る | 卵の凝固温度は黄身と白身で異なり、しっかり混ぜなければ固まり方にムラが出来ます | omelet_web | 抜粋のみ | 中 | R-E01〜E05 から導ける帰結 |
+| R-E19 | heat | 撹拌が不十分な全卵 | 卵白と卵黄が分かれたまま加熱 | 凝固温度が違うので固まり方にむらが出る | 卵の凝固温度は黄身と白身で異なり、しっかり混ぜなければ固まり方にムラが出来ます | omelet_web | 抜粋のみ | 中 | R-E01〜E05 から導ける結果 |
 | R-E20 | heat | 卵液 | 加熱中に撹拌し続ける（stirring=true）／撹拌しない | 撹拌あり → gel_structure=小片（カード）。撹拌なし → 連続ゲル | — | — | 未確認 | 低 | 推定。スクランブルエッグとオムレツ・プリンの違いを状態で書くために置いた。出典を探していない |
 | R-E21 | poach | egg_whole（割った卵、溶いていない） | 湯温 80〜85℃（鍋底から小さな泡、沸騰させない）に割り入れる | 卵白が散る前に固まり卵黄を包んでまとまる（egg_white_cohesion=まとまる）。沸騰（100℃）では対流で卵白がちぎれる（ばらける）。70℃では固まりきらない。3〜4分で卵白は完全に固まり、卵黄の中心は 65℃未満 | Bring to a temperature of 80–85°C ... no rolling simmer. At 100°C, the turbulence tears the white apart before it sets. At 70°C, the white never fully coagulates. / ... (3–4 minutes) ... keeping the center of the yolk below 65°C（terumimorita）／「沸騰させると水の対流が生じ白身が崩れてしまう」「85度を目安に…五分間」（travelingfoodlab）／The egg is cooked at 80C for 4 minutes（soc_poach） | terumimorita・travelingfoodlab・soc_poach | 本文確認 | 低 | 料理人の記事とレシピ。論文では確認していない。湯温は出典によって 62℃〜沸騰までばらつく（C13） |
 | R-E22 | poach | egg_white（湯に酢・塩を加える） | 湯に酢・塩を加える（例: ワインビネガー湯量の3%、穀物酢・米酢なら4.5%） | 卵白の凝固が速まり湯の中で飛び散らない。ただし表面に不規則な膜・ちぎれ（egg_white_cohesion=まとまる（表面に膜・ちぎれ）） | adding vinegar and salt "does speed coagulation, but also produces shreds and an irregular film over the egg surface"（McGee、soc_poach の引用）／〈酢や塩を加えることで早く固まるが卵の表面に不規則な膜が生じる〉（『マギーキッチンサイエンス』p88、travelingfoodlab の引用）／「酢が入った湯に卵を入れるとすばやく卵白が固まり、湯の中で飛び散ることがない」（kyounoryouri） | soc_poach・travelingfoodlab・kyounoryouri・mcgee | 本文確認 | 中 | McGee の本文は開いておらず、英語版・日本語版の2つの引用で確認。何℃・何分速まるかの数値はない。R-E14（未確認）の内容をこの出典で確かめた形 |
