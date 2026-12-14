@@ -1,5 +1,5 @@
 # Exp-14 調理の計算: 食品科学の規則表（機械可読版）
-# 人が読む版は rules.md。表の中身はこのファイルが正本。
+# 人が読む版は rules.md。表の中身はこのファイルが元になるデータ。
 # 知覚の層（硬さ・とろみ・甘さ など）への対応はここには書かない（本人が決める部分）。
 # perception_candidates は「どの状態変数が効きそうか」の候補だけ。
 
@@ -958,7 +958,7 @@ rules:
     source: omelet_web
     check: 抜粋のみ
     confidence: 中
-    note: R-E01〜E05 から導ける帰結
+    note: R-E01〜E05 から導ける結果
   - id: R-E20
     op: heat
     applies_to: 卵液

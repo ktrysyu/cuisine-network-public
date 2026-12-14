@@ -1,6 +1,6 @@
 """rules.yaml を読み、シミュレータの採用値を引く。
 
-採用値は rules.yaml の `sim.adopted_values` が正本。ここに数値を直書きしない。
+採用値の元になるのは rules.yaml の `sim.adopted_values`。ここに数値を直書きしない。
 """
 from __future__ import annotations
 
